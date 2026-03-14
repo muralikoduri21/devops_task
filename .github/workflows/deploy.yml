@@ -47,6 +47,13 @@ jobs:
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           aws-region: us-east-1
 
+      - name: Delete Terraform State
+        run: |
+          rm -f terraform/terraform.tfstate
+          rm -f terraform/.terraform.lock.hcl
+          rm -rf terraform/.terraform
+        working-directory: .
+        
       - name: Terraform Init
         run: terraform init
         working-directory: terraform
