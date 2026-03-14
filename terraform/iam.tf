@@ -10,6 +10,10 @@ resource "aws_iam_role" "eks_role" {
       Principal = { Service = "eks.amazonaws.com" }
     }]
   })
+
+  lifecycle {
+    create_before_destroy = true
+  }
 }
 
 resource "aws_iam_role_policy_attachment" "eks_policy" {
@@ -29,6 +33,10 @@ resource "aws_iam_role" "node_role" {
       Principal = { Service = "ec2.amazonaws.com" }
     }]
   })
+
+  lifecycle {
+    create_before_destroy = true
+  }
 }
 
 resource "aws_iam_role_policy_attachment" "node_policy" {

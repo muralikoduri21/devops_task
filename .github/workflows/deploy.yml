@@ -53,7 +53,14 @@ jobs:
           rm -f terraform/.terraform.lock.hcl
           rm -rf terraform/.terraform
         working-directory: .
-        
+      - name: Import existing IAM roles if they exist
+        run: |
+          cd terraform
+          terraform init -input=false
+          terraform import aws_iam_role.eks_role eks-cluster-role 2>/dev/null || true
+          terraform import aws_iam_role.node_role eks-node-role 2>/dev/null || true
+        continue-on-error: true
+          
       - name: Terraform Init
         run: terraform init
         working-directory: terraform
