@@ -24,7 +24,7 @@ resource "aws_eks_node_group" "workers" {
     max_size     = 3
   }
 
-  instance_types = ["t3.large"]
+  instance_types = ["t3.small"]
 
   tags = {
     Name = "app-worker-node"
